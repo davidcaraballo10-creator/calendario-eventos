@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de eventos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="toolbar">
+      <div>
+        <button id="prevMonth" class="nav-button">&#9664;</button>
+        <button id="todayButton" class="nav-button">Hoy</button>
+        <button id="nextMonth" class="nav-button">&#9654;</button>
+      </div>
+      <div class="title-area">
+        <h1 id="currentMonthYear">Calendario</h1>
+        <p>Haz clic en un día para añadir o ver eventos.</p>
+      </div>
+      <button id="createEventButton" class="primary-button">Nuevo evento</button>
+    </header>
+
+    <section class="calendar-card">
+      <div class="weekdays">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mié</div>
+        <div>Jue</div>
+        <div>Vie</div>
+        <div>Sáb</div>
+        <div>Dom</div>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <section class="event-list-card">
+      <h2>Eventos para <span id="selectedDateLabel">hoy</span></h2>
+      <ul id="eventList" class="event-list"></ul>
+    </section>
+  </main>
+
+  <div id="eventModal" class="modal hidden">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Agregar evento</h2>
+        <button id="closeModal" class="close-button">×</button>
+      </header>
+      <form id="eventForm" class="event-form">
+        <label>
+          Título
+          <input id="eventTitle" name="title" type="text" required placeholder="Ej. Control médico" />
+        </label>
+
+        <label>
+          Fecha
+          <input id="eventDate" name="date" type="date" required />
+        </label>
+
+        <div id="timeFields" class="conditional-fields">
+          <label>
+            Hora de inicio
+            <input id="eventStart" name="start" type="time" />
+          </label>
+          <label>
+            Hora de fin
+            <input id="eventEnd" name="end" type="time" />
+          </label>
+        </div>
+
+        <div id="singleTimeField" class="conditional-fields hidden">
+          <label>
+            Hora
+            <input id="eventTime" name="time" type="time" />
+          </label>
+        </div>
+
+        <label id="recurrenceLabel" class="conditional-fields">
+          Repetición
+          <select id="eventRecurrence" name="recurrence">
+            <option value="none">Ninguna</option>
+            <option value="weekly">Semanal</option>
+            <option value="monthly">Mensual</option>
+            <option value="yearly">Anual</option>
+          </select>
+        </label>
+
+        <label>
+          Descripción
+          <textarea id="eventDescription" name="description" rows="2" placeholder="Descripción opcional"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" id="deleteEvent" class="secondary-button danger-button hidden">Borrar</button>
+          <button type="button" id="cancelEvent" class="secondary-button">Cancelar</button>
+          <button type="submit" class="primary-button">Guardar evento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
